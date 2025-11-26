@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual de Felicidad Familiar</title>
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Fuentes -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pilar1-color: #27ae60;    /* Verde Esmeralda - Conexión */
+            --pilar2-color: #e67e22;    /* Naranja Terracota - Crecimiento */
+            --pilar3-color: #8e44ad;    /* Púrpura Lavanda - Armonía */
+            --bg-body: #f4f7f6;
+            --bg-book: #ffffff;
+            --text-main: #34495e;
+            --sidebar-width: 280px;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            margin: 0;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: #34495e;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-header {
+            padding: 25px;
+            background: #2c3e50;
+            cursor: pointer;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar-header h1 {
+            font-size: 1.1rem;
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .chapter-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+
+        .chapter-btn {
+            width: 100%;
+            text-align: left;
+            padding: 15px 20px;
+            background: none;
+            border: none;
+            color: #bdc3c7;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.2s;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .chapter-btn:hover { background: rgba(255,255,255,0.1); color: white; }
+        .chapter-btn.active { background: white; color: #2c3e50; font-weight: bold; border-left: 5px solid var(--pilar1-color); }
+        .chapter-btn i { margin-right: 12px; width: 20px; text-align: center; }
+
+        /* CONTENIDO */
+        .main-content {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 30px;
+            scroll-behavior: smooth;
+        }
+
+        .book-page {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--bg-book);
+            padding: 50px;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        .book-page.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        h2 { font-family: 'Montserrat', sans-serif; font-size: 2rem; margin-top: 0; padding-bottom: 15px; }
+        
+        /* Colores dinámicos para títulos */
+        #page-2 h2 { color: var(--pilar1-color); border-bottom: 3px solid var(--pilar1-color); }
+        #page-3 h2 { color: var(--pilar2-color); border-bottom: 3px solid var(--pilar2-color); }
+        #page-4 h2 { color: var(--pilar3-color); border-bottom: 3px solid var(--pilar3-color); }
+
+        p { line-height: 1.8; font-size: 1.1rem; color: #555; }
+
+        /* IMÁGENES */
+        .hero-img {
+            width: 100%;
+            height: auto; 
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            display: block;
+        }
+        
+        /* Estilos específicos para el SVG de la imagen familiar */
+        .family-svg-container {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            background: #e0f2f1; /* Fondo suave para la escena */
+        }
+        .family-svg {
+            display: block;
+        }
+
+
+        /* TARJETAS DE ACTIVIDAD */
+        .activity-section {
+            background: #f9f9f9;
+            border-left: 5px solid #ccc;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* Estilos específicos por pilar */
+        .section-p1 { border-left-color: var(--pilar1-color); background: #f2fcf7; }
+        .section-p2 { border-left-color: var(--pilar2-color); background: #fff8f2; }
+        .section-p3 { border-left-color: var(--pilar3-color); background: #fcf9ff; }
+
+        .act-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* INPUTS */
+        label { display: block; font-weight: bold; margin-bottom: 8px; font-size: 0.9rem; color: #7f8c8d; }
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #bdc3c7;
+            border-radius: 6px;
+            font-family: inherit;
+            resize: vertical;
+            background: white;
+            transition: border 0.3s;
+        }
+        
+        .section-p1 textarea:focus { border-color: var(--pilar1-color); outline: none; box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.1); }
+        .section-p2 textarea:focus { border-color: var(--pilar2-color); outline: none; box-shadow: 0 0 0 3px rgba(230, 126, 34, 0.1); }
+        .section-p3 textarea:focus { border-color: var(--pilar3-color); outline: none; box-shadow: 0 0 0 3px rgba(142, 68, 173, 0.1); }
+
+        /* BOTONES */
+        .nav-footer {
+            margin-top: 50px;
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        .nav-btn {
+            background: white;
+            border: 1px solid #bdc3c7;
+            padding: 12px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            color: var(--text-main);
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s;
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+        .nav-btn:hover { background: #ecf0f1; transform: translateY(-2px); }
+        
+        /* Botones primarios dinámicos */
+        .btn-start { background: var(--pilar1-color); color: white; border: none; }
+        .btn-start:hover { background: #209951; }
+        
+        .btn-p2 { background: var(--pilar2-color); color: white; border: none; }
+        .btn-p2:hover { background: #d35400; }
+
+        .btn-p3 { background: var(--pilar3-color); color: white; border: none; }
+        .btn-p3:hover { background: #7c349e; }
+
+        /* SUMMARY STYLES */
+        .summary-card {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+        .sum-header { font-weight: bold; text-transform: uppercase; margin-bottom: 10px; font-size: 0.85rem; letter-spacing: 1px; }
+
+        .final-message {
+            background: #e8f6f3;
+            border: 3px solid var(--pilar1-color);
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            font-style: italic;
+            margin-top: 30px;
+        }
+
+        @media print {
+            .sidebar, .nav-footer { display: none; }
+            .book-page { display: block !important; box-shadow: none; margin: 0; padding: 0; }
+            textarea { border: none; background: none; resize: none; overflow: hidden; height: auto; }
+        }
+
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; max-height: 60px; overflow: hidden; }
+            .sidebar.expanded { max-height: 60vh; overflow-y: auto; }
+            .main-content { padding: 15px; }
+            .book-page { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header" onclick="toggleSidebar()">
+            <h1><i class="fa-solid fa-house-chimney-heart"></i> Manual Familiar</h1>
+        </div>
+        <ul class="chapter-list">
+            <li><button class="chapter-btn active" onclick="goToPage(1)"><i class="fa-solid fa-handshake-angle"></i> 1. Bienvenido</button></li>
+            <li><button class="chapter-btn" onclick="goToPage(2)"><i class="fa-solid fa-users"></i> 2. Pilar: Conexión</button></li>
+            <li><button class="chapter-btn" onclick="goToPage(3)"><i class="fa-solid fa-person-hiking"></i> 3. Pilar: Crecimiento</button></li>
+            <li><button class="chapter-btn" onclick="goToPage(4)"><i class="fa-solid fa-seedling"></i> 4. Pilar: Armonía</button></li>
+            <li><button class="chapter-btn" onclick="goToPage(5)"><i class="fa-solid fa-heart-circle-check"></i> 5. Mi Compromiso</button></li>
+            <li><button class="chapter-btn" onclick="goToPage(6)"><i class="fa-solid fa-scroll"></i> 6. Mi Plan de Felicidad</button></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        
+        <!-- PÁGINA 1: INTRODUCCIÓN -->
+        <div class="book-page active" id="page-1">
+            <h2>El Fundamento de la Felicidad Familiar</h2>
+            
+            <!-- IMAGEN SVG INTEGRADA -->
+            <div class="family-svg-container">
+                <svg viewBox="0 0 800 400" class="family-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="familyTitle">
+                    <title id="familyTitle">Familia disfrutando de la naturaleza</title>
+                    <!-- Fondo: Cielo y Pasto -->
+                    <rect x="0" y="0" width="800" height="250" fill="#87ceeb"/> <!-- Cielo -->
+                    <rect x="0" y="250" width="800" height="150" fill="#7bed9f"/> <!-- Pasto -->
+                    
+                    <!-- Elementos de Naturaleza -->
+                    <circle cx="700" cy="80" r="50" fill="#f7f1e3" opacity="0.8"/> <!-- Sol o Nube -->
+                    <polygon points="650,250 600,100 700,100 750,250" fill="#483838"/> <!-- Montaña simple (Marrón) -->
+                    <circle cx="50" cy="300" r="10" fill="darkgreen"/>
+                    <circle cx="70" cy="300" r="10" fill="darkgreen"/>
+
+                    <!-- Árbol Simple 1 -->
+                    <rect x="500" y="150" width="30" height="100" fill="#a0522d"/>
+                    <circle cx="515" cy="150" r="60" fill="#228b22"/>
+                    
+                    <!-- Familia (Simplificada como figuras humanas) -->
+                    
+                    <!-- Adulto 1 (Padre) -->
+                    <rect x="350" y="210" width="30" height="90" fill="#00b894"/>
+                    <circle cx="365" cy="200" r="20" fill="#ffeaa7"/>
+                    
+                    <!-- Adulto 2 (Madre) -->
+                    <rect x="400" y="220" width="25" height="80" fill="#fd79a8"/>
+                    <circle cx="412.5" cy="210" r="18" fill="#ffeaa7"/>
+
+                    <!-- Niño 1 -->
+                    <rect x="300" y="240" width="20" height="60" fill="#6c5ce7"/>
+                    <circle cx="310" cy="230" r="15" fill="#ffeaa7"/>
+
+                    <!-- Niño 2 -->
+                    <rect x="440" y="250" width="18" height="50" fill="#ffbe76"/>
+                    <circle cx="449" cy="240" r="13" fill="#ffeaa7"/>
+
+                    <!-- Mensaje de Bienvenida -->
+                    <text x="400" y="380" font-family="Montserrat, sans-serif" font-size="20" fill="#2c3e50" text-anchor="middle" font-weight="bold">Unidos en la Naturaleza, Unidos en el Amor</text>
+                </svg>
+            </div>
+            
+            <p>Fomentar la felicidad en el hogar es esencial para crear un ambiente de apoyo, amor y bienestar duradero. La felicidad familiar no es algo que "sucede", sino el resultado de intenciones y acciones consistentes.</p>
+            <p>Hemos dividido las actividades clave en tres pilares que sostienen el bienestar de tu núcleo familiar:</p>
+            <ul style="list-style: none; padding: 0; font-size: 1.1rem; margin-top: 20px;">
+                <li style="margin-bottom: 10px;"><i class="fa-solid fa-square" style="color: var(--pilar1-color);"></i> <strong>Pilar 1: Conexión y Presencia:</strong> La calidad del tiempo compartido.</li>
+                <li style="margin-bottom: 10px;"><i class="fa-solid fa-square" style="color: var(--pilar2-color);"></i> <strong>Pilar 2: Crecimiento y Salud:</strong> El desarrollo conjunto de habilidades y bienestar.</li>
+                <li style="margin-bottom: 10px;"><i class="fa-solid fa-square" style="color: var(--pilar3-color);"></i> <strong>Pilar 3: Armonía y Visión:</strong> La gestión de emociones y la mirada al futuro.</li>
+            </ul>
+            
+            <div style="background: #ecf0f1; padding: 20px; border-radius: 8px; margin-top: 20px; font-style: italic;">
+                "Recuerda que lo más importante es crear un ambiente de apoyo, amor y respeto en tu familia."
+            </div>
+
+            <div class="nav-footer">
+                <span></span>
+                <button class="nav-btn btn-start" onclick="goToPage(2)">Ir al Pilar 1: CONEXIÓN <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- PÁGINA 2: PILAR 1 - CONEXIÓN -->
+        <div class="book-page" id="page-2">
+            <h2><i class="fa-solid fa-users"></i> Pilar 1: Conexión y Presencia</h2>
+            <p>La base de la felicidad es sentirse visto y escuchado. Prioriza la interacción sin distracciones.</p>
+            
+            <!-- Actividad 1 -->
+            <div class="activity-section section-p1">
+                <div class="act-title" style="color: var(--pilar1-color);"><i class="fa-solid fa-utensils"></i> Comidas en Familia y Desconexión</div>
+                <p style="font-size: 0.9rem; margin-top:0;">Establece el hábito de cenar juntos y conversar, apagando los dispositivos.</p>
+                <label>¿Qué días a la semana cenarán juntos y qué regla de tecnología implementarán?</label>
+                <textarea id="p1-comidas" rows="3" placeholder="Ej: Lunes, Miércoles y Viernes. Teléfonos en canasta fuera de la mesa."></textarea>
+            </div>
+
+            <!-- Actividad 2 -->
+            <div class="activity-section section-p1">
+                <div class="act-title" style="color: var(--pilar1-color);"><i class="fa-solid fa-flag"></i> Crear Tradiciones Familiares</div>
+                <label>Nombra 3 tradiciones nuevas (o fortalecidas) que refuercen los lazos familiares:</label>
+                <textarea id="p1-tradiciones" rows="2" placeholder="Ej: Noche de pizza los viernes, lectura compartida los domingos, paseo mensual al parque."></textarea>
+            </div>
+
+            <!-- Actividad 3 -->
+            <div class="activity-section section-p1">
+                <div class="act-title" style="color: var(--pilar1-color);"><i class="fa-solid fa-headset"></i> Tiempo de Calidad y Escucha</div>
+                <label>¿Cómo te asegurarás de practicar la escucha activa con cada miembro de la familia hoy?</label>
+                <textarea id="p1-escucha" rows="2" placeholder="Ej: Mirar a los ojos, repetir lo que me dicen para confirmar, no interrumpir."></textarea>
+            </div>
+
+            <div class="nav-footer">
+                <button class="nav-btn" onclick="goToPage(1)"><i class="fa-solid fa-arrow-left"></i> Introducción</button>
+                <button class="nav-btn btn-p2" onclick="goToPage(3)">Ir al Pilar 2: CRECIMIENTO <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- PÁGINA 3: PILAR 2 - CRECIMIENTO -->
+        <div class="book-page" id="page-3">
+            <h2><i class="fa-solid fa-person-hiking"></i> Pilar 2: Crecimiento y Salud</h2>
+            <p>Las actividades compartidas desarrollan el cuerpo, la mente y el carácter, fortaleciendo el vínculo.</p>
+            
+            <!-- Actividad 1 -->
+            <div class="activity-section section-p2">
+                <div class="act-title" style="color: var(--pilar2-color);"><i class="fa-solid fa-running"></i> Ejercicio y Aventura en Familia</div>
+                <p style="font-size: 0.9rem; margin-top:0;">El ejercicio físico libera endorfinas y nos conecta con el entorno.</p>
+                <label>Programa una actividad física o de aventura para este fin de semana:</label>
+                <textarea id="p2-ejercicio" rows="3" placeholder="Ej: Visitar un sendero nuevo, ir al parque para jugar fútbol, clase de baile juntos."></textarea>
+            </div>
+
+            <!-- Actividad 2 -->
+            <div class="activity-section section-p2">
+                <div class="act-title" style="color: var(--pilar2-color);"><i class="fa-solid fa-palette"></i> Tiempo para la Creatividad</div>
+                <label>¿Qué actividad creativa o de aprendizaje de habilidades (música, pintura, idiomas) explorarán juntos?</label>
+                <textarea id="p2-creatividad" rows="2" placeholder="Ej: Noche de dibujo libre, aprender a tocar la guitarra, hacer una receta de cocina compleja."></textarea>
+            </div>
+
+            <!-- Actividad 3 -->
+            <div class="activity-section section-p2">
+                <div class="act-title" style="color: var(--pilar2-color);"><i class="fa-solid fa-hand-holding-heart"></i> Voluntariado y Empatía</div>
+                <label>Define una actividad de servicio a la comunidad que puedan realizar en familia este mes:</label>
+                <textarea id="p2-voluntariado" rows="2" placeholder="Ej: Recolectar ropa para donar, visitar un asilo de ancianos, limpiar un parque local."></textarea>
+            </div>
+
+            <div class="nav-footer">
+                <button class="nav-btn" onclick="goToPage(2)"><i class="fa-solid fa-arrow-left"></i> Volver a Conexión</button>
+                <button class="nav-btn btn-p3" onclick="goToPage(4)">Ir al Pilar 3: ARMONÍA <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- PÁGINA 4: PILAR 3 - ARMONÍA -->
+        <div class="book-page" id="page-4">
+            <h2><i class="fa-solid fa-seedling"></i> Pilar 3: Armonía y Visión</h2>
+            <p>La paz en el hogar se cultiva con gratitud, comunicación efectiva y metas comunes.</p>
+            
+            <img src="https://placehold.co/1000x200/8e44ad/ffffff?text=Paz%2C+Comunicación+y+Visión+Conjunta" class="hero-img" alt="Símbolo de armonía y equilibrio" style="height: 200px;">
+
+            <!-- Actividad 1 -->
+            <div class="activity-section section-p3">
+                <div class="act-title" style="color: var(--pilar3-color);"><i class="fa-solid fa-hands-praying"></i> Expresión de Gratitud</div>
+                <label>¿Qué sistema usarán para expresar gratitud diariamente (ej. "Diario de gratitud" o "Momento de la cena")?</label>
+                <textarea id="p3-gratitud" rows="3" placeholder="Ej: Antes de dormir, cada uno dirá una cosa por la que está agradecido."></textarea>
+            </div>
+
+            <!-- Actividad 2 -->
+            <div class="activity-section section-p3">
+                <div class="act-title" style="color: var(--pilar3-color);"><i class="fa-solid fa-comments"></i> Resolución de Conflictos</div>
+                <label>Define una regla clara para manejar desacuerdos, enfocada en la empatía y la comunicación abierta:</label>
+                <textarea id="p3-conflictos" rows="2" placeholder="Ej: No gritar, usar 'Yo siento...' y buscar soluciones juntos, no culpables."></textarea>
+            </div>
+
+             <!-- Actividad 3 -->
+             <div class="activity-section section-p3">
+                <div class="act-title" style="color: var(--pilar3-color);"><i class="fa-solid fa-flag-checkered"></i> Metas Familiares</div>
+                <label>Establece una meta familiar a largo plazo (ej. Ahorrar para un viaje, mejorar la convivencia, etc.):</label>
+                <textarea id="p3-metas" rows="2" placeholder="Ej: Ahorrar para ir a la playa el próximo año, o lograr que la casa esté siempre ordenada."></textarea>
+            </div>
+
+            <div class="nav-footer">
+                <button class="nav-btn" onclick="goToPage(3)"><i class="fa-solid fa-arrow-left"></i> Volver a Crecimiento</button>
+                <button class="nav-btn btn-start" onclick="goToPage(5)">Mi Compromiso Final <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+         <!-- PÁGINA 5: CONCLUSIÓN Y COMPROMISO -->
+         <div class="book-page" id="page-5">
+            <h2>¡Felicidades! Un Nuevo Comienzo</h2>
+            <p>Has llegado al final de este manual. Recuerda que la felicidad familiar es un viaje continuo, no un destino.</p>
+            
+            <div class="final-message">
+                <i class="fa-solid fa-hand-holding-heart" style="font-size: 2rem; color: #209951; margin-bottom: 15px;"></i>
+                <p style="font-size: 1.2rem; color: #34495e;">Dios bendiga tu familia y recuerda siempre practicar los principios y valores que sostienen el núcleo de la sociedad.</p>
+                <p style="margin-top: 15px; color: #7f8c8d; font-size: 0.9rem;"><strong>El esfuerzo de hoy es la alegría de mañana.</strong></p>
+            </div>
+
+            <div style="background: #eee; padding: 20px; margin-top: 30px; border-radius: 8px;">
+                <label><strong>Mi Compromiso Personal:</strong></label>
+                <p style="margin-bottom: 5px; font-size: 0.9rem;">Me comprometo a implementar al menos una actividad de cada pilar esta semana:</p>
+                <textarea id="final-compromiso" rows="3" placeholder="Ej: Prometo organizar la cena sin teléfonos el miércoles, ir al parque el sábado y aplicar la regla de 'no gritar' en los conflictos."></textarea>
+            </div>
+
+            <div class="nav-footer">
+                <button class="nav-btn" onclick="goToPage(4)"><i class="fa-solid fa-arrow-left"></i> Anterior</button>
+                <button class="nav-btn btn-start" onclick="goToPage(6)">Ver Mi Plan Resumido <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- PÁGINA 6: RESUMEN -->
+        <div class="book-page" id="page-6">
+            <h2><i class="fa-solid fa-scroll"></i> Mi Plan de Felicidad</h2>
+            <p>Tu estrategia personalizada para un hogar más feliz y fuerte.</p>
+            
+            <div id="summary-container">
+                <!-- Se llena con JS -->
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="nav-btn btn-start" style="margin: 0 auto; font-size: 1rem; padding: 15px 40px;" onclick="window.print()">
+                    <i class="fa-solid fa-print"></i> Imprimir mi Plan
+                </button>
+            </div>
+
+            <div class="nav-footer">
+                <button class="nav-btn" onclick="goToPage(5)"><i class="fa-solid fa-arrow-left"></i> Anterior</button>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // INPUTS A RASTREAR
+        const inputs = [
+            'p1-comidas', 'p1-tradiciones', 'p1-escucha',
+            'p2-ejercicio', 'p2-creatividad', 'p2-voluntariado',
+            'p3-gratitud', 'p3-conflictos', 'p3-metas',
+            'final-compromiso'
+        ];
+
+        // NAVEGACIÓN
+        function goToPage(pageNum) {
+            saveInputs();
+            document.querySelectorAll('.book-page').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.chapter-btn').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById(`page-${pageNum}`).classList.add('active');
+            const btns = document.querySelectorAll('.chapter-btn');
+            if(btns[pageNum-1]) btns[pageNum-1].classList.add('active');
+            
+            if (pageNum === 6) generateSummary();
+            
+            toggleSidebar(false);
+            document.querySelector('.main-content').scrollTo(0, 0);
+        }
+
+        function toggleSidebar(forceOpen) {
+            const sidebar = document.getElementById('sidebar');
+            if (window.innerWidth <= 768) {
+                if (forceOpen === false) {
+                    sidebar.classList.remove('expanded');
+                } else {
+                    sidebar.classList.toggle('expanded');
+                }
+            }
+        }
+
+        // GUARDADO DE DATOS
+        function saveInputs() {
+            inputs.forEach(id => {
+                const el = document.getElementById(id);
+                if(el) localStorage.setItem(id, el.value);
+            });
+        }
+
+        function loadInputs() {
+            inputs.forEach(id => {
+                const el = document.getElementById(id);
+                if(el) el.value = localStorage.getItem(id) || '';
+            });
+        }
+
+        // GENERAR RESUMEN
+        function generateSummary() {
+            const container = document.getElementById('summary-container');
+            
+            const getData = (id) => localStorage.getItem(id) || '--- Sin respuesta ---';
+
+            container.innerHTML = `
+                <div class="summary-card" style="border-left: 5px solid var(--pilar1-color); background: #f2fcf7;">
+                    <div class="sum-header" style="color: var(--pilar1-color);">1. CONEXIÓN Y PRESENCIA</div>
+                    <p><strong>Comidas y Regla Tech:</strong> ${getData('p1-comidas')}</p>
+                    <p><strong>Nuevas Tradiciones:</strong> ${getData('p1-tradiciones')}</p>
+                    <p><strong>Compromiso de Escucha:</strong> ${getData('p1-escucha')}</p>
+                </div>
+
+                <div class="summary-card" style="border-left: 5px solid var(--pilar2-color); background: #fff8f2;">
+                    <div class="sum-header" style="color: var(--pilar2-color);">2. CRECIMIENTO Y SALUD</div>
+                    <p><strong>Actividad Física/Aventura:</strong> ${getData('p2-ejercicio')}</p>
+                    <p><strong>Fomento de la Creatividad:</strong> ${getData('p2-creatividad')}</p>
+                    <p><strong>Voluntariado Familiar:</strong> ${getData('p2-voluntariado')}</p>
+                </div>
+
+                <div class="summary-card" style="border-left: 5px solid var(--pilar3-color); background: #fcf9ff;">
+                    <div class="sum-header" style="color: var(--pilar3-color);">3. ARMONÍA Y VISIÓN</div>
+                    <p><strong>Sistema de Gratitud:</strong> ${getData('p3-gratitud')}</p>
+                    <p><strong>Regla de Conflictos:</strong> ${getData('p3-conflictos')}</p>
+                    <p><strong>Meta Familiar a Largo Plazo:</strong> ${getData('p3-metas')}</p>
+                </div>
+
+                <div style="text-align: center; margin-top: 20px; font-style: italic; background: #ecf0f1; padding: 15px; border-radius: 6px; border: 1px dashed #ccc;">
+                    <strong style="color: var(--text-main);">Mi Compromiso Semanal:</strong> ${getData('final-compromiso')}
+                </div>
+            `;
+        }
+
+        // INICIALIZACIÓN
+        window.onload = () => {
+            loadInputs();
+            goToPage(1);
+        };
+    </script>
+</body>
+</html>
